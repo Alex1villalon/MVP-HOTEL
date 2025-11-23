@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Widget Dev</title>
+  </head>
+  <body>
+    <div id="hotel-widget-container"></div>
+    <script type="module">
+      import './src/index.js';
+      
+      // Simulate initialization
+      window.initHotelWidget('#hotel-widget-container', {
+        hotelId: '00000000-0000-0000-0000-000000000000', // Replace with valid ID during test
+        roomTypeId: '00000000-0000-0000-0000-000000000000' // Replace with valid ID during test
+      });
+    </script>
+  </body>
+</html>

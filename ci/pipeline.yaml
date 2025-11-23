@@ -1,0 +1,51 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test-backend:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r saas-backend/requirements.txt
+    - name: Run Tests
+      run: |
+        # pytest saas-backend/tests # Uncomment when tests are ready
+        echo "Running backend tests..."
+
+  build-and-push:
+    needs: test-backend
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+    - uses: actions/checkout@v3
+    - name: Build Docker Image
+      run: |
+        docker build -t hotel-suite/saas-backend:latest ./saas-backend
+        docker build -t hotel-suite/admin-portal:latest ./admin-portal
+    # - name: Push to Registry
+    #   run: |
+    #     docker push ...
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+    - uses: actions/checkout@v3
+    - name: Deploy to K8s
+      run: |
+        # aws eks update-kubeconfig ...
+        # kubectl apply -f infra/k8s/
+        echo "Deploying to Kubernetes..."
